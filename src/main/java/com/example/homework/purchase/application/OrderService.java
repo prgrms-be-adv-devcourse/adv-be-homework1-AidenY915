@@ -41,7 +41,7 @@ public class OrderService {
         PurchaseOrder order = orderRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Order not found: " + id));
 
-        order.setStatus(status);
+        order.changeStatus(status);
         PurchaseOrder saved = orderRepository.save(order);
         OrderInfo info = OrderInfo.from(saved);
 

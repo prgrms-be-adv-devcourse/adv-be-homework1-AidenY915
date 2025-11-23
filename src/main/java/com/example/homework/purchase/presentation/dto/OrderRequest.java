@@ -1,4 +1,4 @@
-package com.example.homework.purchase.presentation;
+package com.example.homework.purchase.presentation.dto;
 
 import com.example.homework.purchase.application.dto.OrderCommand;
 import com.example.homework.purchase.domain.PurchaseOrderStatus;
