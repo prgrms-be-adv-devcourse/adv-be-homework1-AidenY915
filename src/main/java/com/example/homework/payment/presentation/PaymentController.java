@@ -4,6 +4,7 @@ import com.example.homework.common.ResponseEntity;
 import com.example.homework.payment.application.PaymentService;
 import com.example.homework.payment.application.dto.PaymentInfo;
 import com.example.homework.payment.presentation.dto.PaymentRequest;
+import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Pageable;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -21,13 +22,16 @@ public class PaymentController {
     @Autowired
     private PaymentService paymentService;
 
+    @Operation(summary = "결제 내역 조회", description = "페이지네이션된 결제 내역을 조회합니다.")
     @GetMapping
     public ResponseEntity<List<PaymentInfo>> findAll(Pageable pageable) {
         return paymentService.findAll(pageable);
     }
 
+    @Operation(summary = "결제 승인", description = "결제를 승인하고 정보를 반환합니다.")
     @PostMapping("/confirm")
     public ResponseEntity<PaymentInfo> confirm(@RequestBody PaymentRequest request) {
         return paymentService.confirm(request.toCommand());
     }
 }
+
