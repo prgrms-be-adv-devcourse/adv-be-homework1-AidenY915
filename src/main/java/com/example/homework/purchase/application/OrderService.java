@@ -58,4 +58,14 @@ public class OrderService {
 
         return new ResponseEntity<>(HttpStatus.OK.value(), info, 1L);
     }
+
+    public PurchaseOrder findEntity(UUID id) {
+        return orderRepository.findById(id).orElseThrow();
+    }
+
+    public void markPaid(PurchaseOrder order) {
+        if(order.getId() == null) return;
+        order.changeStatus(PurchaseOrderStatus.PAID);
+        orderRepository.save(order);
+    }
 }

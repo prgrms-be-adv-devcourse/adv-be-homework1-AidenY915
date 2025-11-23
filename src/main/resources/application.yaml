@@ -2,10 +2,10 @@ spring:
   application:
     name: homework
   datasource:
-    url: jdbc:postgresql://localhost:5432/shop?currentSchema=public&TimeZone=Asia/Seoul
+    url: ${DATABASE_URL}
     driver-class-name: org.postgresql.Driver
-    username: postgres
-    password: 1234
+    username: ${DATABASE_USER:postgres}
+    password: ${DATABASE_PASSWORD:postgres}
 
   jackson:
     time-zone: Asia/Seoul
