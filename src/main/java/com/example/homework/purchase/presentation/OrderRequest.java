@@ -1,7 +1,7 @@
-package com.example.homework.entity.request;
+package com.example.homework.purchase.presentation;
 
-import com.example.homework.entity.command.OrderCommand;
-import com.example.homework.entity.dto.purchaseOrder.PurchaseOrderStatus;
+import com.example.homework.purchase.application.dto.OrderCommand;
+import com.example.homework.purchase.domain.PurchaseOrderStatus;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.UUID;

@@ -1,6 +1,6 @@
-package com.example.homework.repository;
+package com.example.homework.purchase.infrastructure;
 
-import com.example.homework.entity.dto.purchaseOrder.PurchaseOrder;
+import com.example.homework.purchase.domain.PurchaseOrder;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.UUID;

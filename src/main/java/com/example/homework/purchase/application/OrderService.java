@@ -1,11 +1,11 @@
-package com.example.homework.service;
+package com.example.homework.purchase.application;
 
-import com.example.homework.entity.ResponseEntity;
-import com.example.homework.entity.command.OrderCommand;
-import com.example.homework.entity.dto.purchaseOrder.PurchaseOrder;
-import com.example.homework.entity.dto.purchaseOrder.PurchaseOrderStatus;
-import com.example.homework.entity.info.OrderInfo;
-import com.example.homework.repository.OrderRepository;
+import com.example.homework.common.ResponseEntity;
+import com.example.homework.purchase.application.dto.OrderCommand;
+import com.example.homework.purchase.domain.PurchaseOrder;
+import com.example.homework.purchase.domain.PurchaseOrderStatus;
+import com.example.homework.purchase.application.dto.OrderInfo;
+import com.example.homework.purchase.domain.OrderRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;

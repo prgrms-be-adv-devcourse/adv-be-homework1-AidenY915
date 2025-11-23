@@ -1,6 +1,6 @@
-package com.example.homework.entity.command;
+package com.example.homework.purchase.application.dto;
 
-import com.example.homework.entity.dto.purchaseOrder.PurchaseOrderStatus;
+import com.example.homework.purchase.domain.PurchaseOrderStatus;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;

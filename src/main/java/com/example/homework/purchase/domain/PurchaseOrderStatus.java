@@ -1,4 +1,4 @@
-package com.example.homework.entity.dto.purchaseOrder;
+package com.example.homework.purchase.domain;
 
 public enum PurchaseOrderStatus {
     CREATED,

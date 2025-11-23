@@ -1,7 +1,7 @@
-package com.example.homework.repository;
+package com.example.homework.purchase.infrastructure;
 
-
-import com.example.homework.entity.dto.purchaseOrder.PurchaseOrder;
+import com.example.homework.purchase.domain.OrderRepository;
+import com.example.homework.purchase.domain.PurchaseOrder;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -10,9 +10,10 @@ import org.springframework.stereotype.Repository;
 import java.util.Optional;
 import java.util.UUID;
 
+
 @Repository
 @RequiredArgsConstructor
-public class OrderRepository {
+public class OrderRepositoryAdapter implements OrderRepository {
     private final OrderJpaRepository orderJpaRepository;
 
     public Page<PurchaseOrder> findAll(Pageable pageable){
@@ -26,7 +27,4 @@ public class OrderRepository {
     public PurchaseOrder save(PurchaseOrder purchaseOrder){
         return orderJpaRepository.save(purchaseOrder);
     }
-
-
-
 }

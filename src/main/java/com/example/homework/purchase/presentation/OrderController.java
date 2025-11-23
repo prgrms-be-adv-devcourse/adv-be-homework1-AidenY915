@@ -1,9 +1,8 @@
-package com.example.homework.controller;
+package com.example.homework.purchase.presentation;
 
-import com.example.homework.entity.ResponseEntity;
-import com.example.homework.entity.info.OrderInfo;
-import com.example.homework.entity.request.OrderRequest;
-import com.example.homework.service.OrderService;
+import com.example.homework.common.ResponseEntity;
+import com.example.homework.purchase.application.dto.OrderInfo;
+import com.example.homework.purchase.application.OrderService;
 import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Pageable;
