@@ -20,16 +20,7 @@ import java.util.UUID;
 public class OrderService {
     private final OrderRepository orderRepository;
     public ResponseEntity<OrderInfo> create(OrderCommand command) {
-        PurchaseOrder order = new PurchaseOrder();
-        order.setId(command.id());
-        order.setProductId(command.productId());
-        order.setSellerId(command.sellerId());
-        order.setMemberId(command.memberId());
-        order.setAmount(command.amount());
-        order.setStatus(command.status());
-        order.setCreatedAt(command.createdAt());
-        order.setUpdatedAt(command.updatedAt());
-
+        PurchaseOrder order = PurchaseOrder.create(command.productId(), command.sellerId(), command.memberId(), command.amount());
         PurchaseOrder rslt = orderRepository.save(order);
         OrderInfo info = OrderInfo.from(rslt);
 

@@ -8,16 +8,23 @@ import jakarta.persistence.Id;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.PreUpdate;
 import jakarta.persistence.Table;
-import lombok.Data;
+import lombok.Getter;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
-@Data
+@Getter
 @Entity
 @Table(name = "\"purchase_order\"", schema = "public")
 public class PurchaseOrder {
+
+    private PurchaseOrder(UUID productId, UUID sellerId, UUID memberId, BigDecimal amount) {
+        this.productId = productId;
+        this.sellerId = sellerId;
+        this.memberId = memberId;
+        this.amount = amount;
+    }
 
     @Id
     private UUID id;
@@ -44,6 +51,13 @@ public class PurchaseOrder {
     @Column(name = "updated_at", nullable = false)
     private LocalDateTime updatedAt;
 
+    public static PurchaseOrder create(UUID productId, UUID sellerId, UUID memberId, BigDecimal amount){
+        PurchaseOrder purchaseOrder = new PurchaseOrder(productId, sellerId, memberId, amount);
+        purchaseOrder.id = UUID.randomUUID();
+        purchaseOrder.status = PurchaseOrderStatus.CREATED;
+        purchaseOrder.createdAt = LocalDateTime.now();
+        return purchaseOrder;
+    }
 
     public void markPaid() {
         this.status = PurchaseOrderStatus.PAID;
